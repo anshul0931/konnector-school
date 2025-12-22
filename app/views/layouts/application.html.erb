@@ -85,11 +85,26 @@
         max-width: 400px;
         margin: 80px auto;
       }
+
+      .role-nav {
+        margin-bottom: 20px;
+        font-weight: 500;
+      }
+
+      .role-nav a {
+        text-decoration: none;
+        margin-right: 10px;
+      }
+
+      .role-nav a:hover {
+        text-decoration: underline;
+      }
     </style>
   </head>
 
   <body>
     <% if user_signed_in? %>
+      <!-- TOP BAR -->
       <div class="navbar">
         <div>
           <strong>Konnector.ai</strong>
@@ -109,8 +124,13 @@
       </div>
     <% end %>
 
+    <!-- MAIN CONTENT -->
     <div class="container">
-      <%= yield %>
-    </div>
+  <% if user_signed_in? %>
+    <%= render "shared/role_nav" %>
+  <% end %>
+
+  <%= yield %>
+</div>
   </body>
 </html>

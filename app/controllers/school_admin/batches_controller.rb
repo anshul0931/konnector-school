@@ -1,10 +1,11 @@
-# app/controllers/school_admin/batches_controller.rb
 class SchoolAdmin::BatchesController < ApplicationController
   before_action :require_school_admin
 
   def index
+    redirect_to admin_schools_path, alert: "Please create a school first" and return if current_school.nil?
+
     @batches = Batch.joins(:course)
-                    .where(courses: { school_id: current_user.school_id })
+                    .where(courses: { school_id: current_school.id })
   end
 
   def new
@@ -13,7 +14,7 @@ class SchoolAdmin::BatchesController < ApplicationController
 
   def create
     Batch.create!(batch_params)
-    redirect_to school_admin_batches_path
+    redirect_to school_admin_batches_path, notice: "Batch created successfully"
   end
 
   private

@@ -1,18 +1,4 @@
-# school = School.create!(name: "Demo School", address: "Indore")
 
-# User.create!(
-#   email: "schooladmin@test.com",
-#   password: "password123",
-#   role: :school_admin,
-#   school: school
-# )
-
-# User.create!(
-#   email: "student@test.com",
-#   password: "password123",
-#   role: :student
-# )
-# Clear old data (safe for dev)
 Enrollment.destroy_all
 Batch.destroy_all
 Course.destroy_all
@@ -87,6 +73,12 @@ Enrollment.create!(
   status: :approved
 )
 
+User.create!(
+  email: "admin@test.com",
+  password: "password123",
+  role: :admin,
+  name: " Admin"
+)
 puts "✅ Enrollments approved"
 
 puts "🎉 Seeding completed successfully!"

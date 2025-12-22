@@ -1,0 +1,17 @@
+<h2>Create School</h2>
+
+
+
+<%= form_with model: @school, url: admin_schools_path do |f| %>
+  <div class="form-group">
+    <label>Name</label>
+    <%= f.text_field :name %>
+  </div>
+
+  <div class="form-group">
+    <label>Address</label>
+    <%= f.text_field :address %>
+  </div>
+
+  <%= f.submit "Create School", class: "btn" %>
+<% end %>

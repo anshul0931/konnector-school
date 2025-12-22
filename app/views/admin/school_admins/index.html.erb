@@ -1,0 +1,23 @@
+<h2>School Admins</h2>
+
+<%= render "admin/nav" %>
+
+<%= link_to "Create School Admin", new_admin_school_admin_path, class: "btn" %>
+
+<br><br>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Email</th>
+    <th>School</th>
+  </tr>
+
+  <% @school_admins.each do |sa| %>
+    <tr>
+      <td><%= sa.name %></td>
+      <td><%= sa.email %></td>
+      <td><%= sa.school&.name %></td>
+    </tr>
+  <% end %>
+</table>

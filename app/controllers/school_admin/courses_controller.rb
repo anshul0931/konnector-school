@@ -1,9 +1,9 @@
-# app/controllers/school_admin/courses_controller.rb
 class SchoolAdmin::CoursesController < ApplicationController
   before_action :require_school_admin
 
   def index
-    @courses = current_user.school.courses
+    redirect_to admin_schools_path, alert: "Please create a school first" and return if current_school.nil?
+    @courses = current_school.courses
   end
 
   def new
@@ -11,8 +11,8 @@ class SchoolAdmin::CoursesController < ApplicationController
   end
 
   def create
-    current_user.school.courses.create!(course_params)
-    redirect_to school_admin_courses_path
+    current_school.courses.create!(course_params)
+    redirect_to school_admin_courses_path, notice: "Course created successfully"
   end
 
   private

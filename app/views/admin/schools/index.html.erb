@@ -1,0 +1,21 @@
+<h2>Schools</h2>
+
+
+
+<%= link_to "Create School", new_admin_school_path, class: "btn" %>
+
+<br><br>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Address</th>
+  </tr>
+
+  <% @schools.each do |s| %>
+    <tr>
+      <td><%= s.name %></td>
+      <td><%= s.address %></td>
+    </tr>
+  <% end %>
+</table>

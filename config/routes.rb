@@ -1,7 +1,12 @@
-# config/routes.rb
 Rails.application.routes.draw do
   devise_for :users
+
   root "dashboard#index"
+
+  namespace :admin do
+    resources :schools
+    resources :school_admins, only: [:new, :create, :index]
+  end
 
   namespace :school_admin do
     resource :school, only: [:edit, :update]
