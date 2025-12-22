@@ -1,0 +1,21 @@
+<h2>Courses</h2>
+
+<%= render "school_admin/nav" %>
+
+<%= link_to "Add Course", new_school_admin_course_path, class: "btn" %>
+
+<br><br>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Duration</th>
+  </tr>
+
+  <% @courses.each do |course| %>
+    <tr>
+      <td><%= course.name %></td>
+      <td><%= course.duration %></td>
+    </tr>
+  <% end %>
+</table>

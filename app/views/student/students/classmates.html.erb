@@ -1,0 +1,21 @@
+<h2>My Classmates</h2>
+
+<%= render "student/nav" %>
+
+<% if @classmates.any? %>
+  <table>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+    </tr>
+
+    <% @classmates.each do |s| %>
+      <tr>
+        <td><%= s.name %></td>
+        <td><%= s.email %></td>
+      </tr>
+    <% end %>
+  </table>
+<% else %>
+  <p>No classmates found.</p>
+<% end %>

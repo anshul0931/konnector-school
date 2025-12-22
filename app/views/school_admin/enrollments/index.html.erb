@@ -1,0 +1,31 @@
+<h2>Enrollment Requests</h2>
+
+<%= render "school_admin/nav" %>
+
+<table>
+  <tr>
+    <th>Student</th>
+    <th>Batch</th>
+    <th>Status</th>
+    <th>Action</th>
+  </tr>
+
+  <% @enrollments.each do |e| %>
+    <tr>
+      <td><%= e.user.email %></td>
+      <td><%= e.batch.name %></td>
+      <td><%= e.status %></td>
+      <td>
+        <%= button_to "Approve",
+              school_admin_enrollment_path(e, status: "approved"),
+              method: :patch,
+              class: "btn" %>
+
+        <%= button_to "Reject",
+              school_admin_enrollment_path(e, status: "rejected"),
+              method: :patch,
+              class: "btn btn-danger" %>
+      </td>
+    </tr>
+  <% end %>
+</table>

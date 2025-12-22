@@ -1,0 +1,25 @@
+<h2>Batches</h2>
+
+<%= render "school_admin/nav" %>
+
+<%= link_to "Create Batch", new_school_admin_batch_path, class: "btn" %>
+
+<br><br>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Course</th>
+    <th>Start Date</th>
+    <th>End Date</th>
+  </tr>
+
+  <% @batches.each do |batch| %>
+    <tr>
+      <td><%= batch.name %></td>
+      <td><%= batch.course.name %></td>
+      <td><%= batch.start_date.strftime("%d %b %Y") %></td>
+      <td><%= batch.end_date.strftime("%d %b %Y") %></td>
+    </tr>
+  <% end %>
+</table>

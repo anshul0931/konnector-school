@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Konnector School</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f4f6f8;
+      }
+
+      .navbar {
+        background: #1f2937;
+        color: #fff;
+        padding: 12px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .navbar a {
+        color: #fff;
+        margin-left: 15px;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 30px auto;
+        background: #fff;
+        padding: 25px;
+        border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      }
+
+      h1, h2 {
+        margin-top: 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      table th, table td {
+        border: 1px solid #ddd;
+        padding: 10px;
+      }
+
+      table th {
+        background: #f0f0f0;
+        text-align: left;
+      }
+
+      .btn {
+        background: #2563eb;
+        color: #fff;
+        padding: 8px 14px;
+        border-radius: 4px;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-danger {
+        background: #dc2626;
+      }
+
+      .form-group {
+        margin-bottom: 15px;
+      }
+
+      input, select {
+        width: 100%;
+        padding: 8px;
+        box-sizing: border-box;
+      }
+
+      .center-box {
+        max-width: 400px;
+        margin: 80px auto;
+      }
+    </style>
+  </head>
+
+  <body>
+    <% if user_signed_in? %>
+      <div class="navbar">
+        <div>
+          <strong>Konnector.ai</strong>
+          <% if current_user.school.present? %>
+            | <%= current_user.school.name %>
+          <% end %>
+        </div>
+
+        <div>
+          <%= current_user.role.humanize %>
+          <%= button_to "Logout",
+                destroy_user_session_path,
+                method: :delete,
+                class: "btn btn-danger",
+                form_class: "inline" %>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="container">
+      <%= yield %>
+    </div>
+  </body>
+</html>

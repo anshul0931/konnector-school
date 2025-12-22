@@ -1,0 +1,24 @@
+<h2>Available Batches</h2>
+
+<%= render "student/nav" %>
+
+<table>
+  <tr>
+    <th>Batch</th>
+    <th>Course</th>
+    <th>Action</th>
+  </tr>
+
+  <% @batches.each do |b| %>
+    <tr>
+      <td><%= b.name %></td>
+      <td><%= b.course.name %></td>
+      <td>
+        <%= button_to "Enroll",
+              student_enrollments_path(batch_id: b.id),
+              method: :post,
+              class: "btn" %>
+      </td>
+    </tr>
+  <% end %>
+</table>

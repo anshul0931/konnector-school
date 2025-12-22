@@ -1,0 +1,17 @@
+<h2>My Enrollments</h2>
+
+<%= render "student/nav" %>
+
+<table>
+  <tr>
+    <th>Batch</th>
+    <th>Status</th>
+  </tr>
+
+  <% @enrollments.each do |e| %>
+    <tr>
+      <td><%= e.batch.name %></td>
+      <td><%= e.status.humanize %></td>
+    </tr>
+  <% end %>
+</table>

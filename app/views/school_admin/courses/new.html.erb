@@ -1,0 +1,17 @@
+<h2>Create Course</h2>
+
+<%= render "school_admin/nav" %>
+
+<%= form_with model: @course, url: school_admin_courses_path do |f| %>
+  <div class="form-group">
+    <label>Name</label>
+    <%= f.text_field :name %>
+  </div>
+
+  <div class="form-group">
+    <label>Duration</label>
+    <%= f.text_field :duration %>
+  </div>
+
+  <%= f.submit "Create Course", class: "btn" %>
+<% end %>
